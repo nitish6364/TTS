@@ -1,4 +1,3 @@
-# Compiled Java / Maven artifacts
 Backend/target/
 Backend/audio-cache/
 Backend/*.log
@@ -7,19 +6,16 @@ Backend/*.log
 *.war
 *.ear
 
-# Frontend (Node / Vite)
 Frontend/node_modules/
 Frontend/dist/
 Frontend/dist-ssr/
 Frontend/*.local
 Frontend/.env*.local
 
-# Environment & secrets
 .env
 .env.*
 !.env.example
 
-# IDEs & editors
 .idea/
 *.iml
 .vscode/
@@ -31,6 +27,5 @@ Frontend/.env*.local
 .project
 .settings/
 
-# OS files
 .DS_Store
 Thumbs.db
