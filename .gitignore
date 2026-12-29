@@ -1,0 +1,36 @@
+# Compiled Java / Maven artifacts
+Backend/target/
+Backend/audio-cache/
+Backend/*.log
+*.class
+*.jar
+*.war
+*.ear
+
+# Frontend (Node / Vite)
+Frontend/node_modules/
+Frontend/dist/
+Frontend/dist-ssr/
+Frontend/*.local
+Frontend/.env*.local
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# IDEs & editors
+.idea/
+*.iml
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db

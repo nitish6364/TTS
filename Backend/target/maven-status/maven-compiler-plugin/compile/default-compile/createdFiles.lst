@@ -1,0 +1,12 @@
+com\example\tts\exception\GlobalExceptionHandler.class
+com\example\tts\service\AudioStorageService.class
+com\example\tts\exception\TtsException.class
+com\example\tts\dto\TtsResponse.class
+com\example\tts\dto\ApiErrorResponse.class
+com\example\tts\model\Voice.class
+com\example\tts\controller\TtsController.class
+com\example\tts\TtsApplication.class
+com\example\tts\service\TtsService.class
+com\example\tts\service\VoiceCatalogService.class
+com\example\tts\dto\TtsRequest.class
+com\example\tts\config\CorsConfig.class

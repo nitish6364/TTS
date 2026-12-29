@@ -1,0 +1,12 @@
+C:\My Projects\TTS\Backend\src\main\java\com\example\tts\config\CorsConfig.java
+C:\My Projects\TTS\Backend\src\main\java\com\example\tts\controller\TtsController.java
+C:\My Projects\TTS\Backend\src\main\java\com\example\tts\dto\ApiErrorResponse.java
+C:\My Projects\TTS\Backend\src\main\java\com\example\tts\dto\TtsRequest.java
+C:\My Projects\TTS\Backend\src\main\java\com\example\tts\dto\TtsResponse.java
+C:\My Projects\TTS\Backend\src\main\java\com\example\tts\exception\GlobalExceptionHandler.java
+C:\My Projects\TTS\Backend\src\main\java\com\example\tts\exception\TtsException.java
+C:\My Projects\TTS\Backend\src\main\java\com\example\tts\model\Voice.java
+C:\My Projects\TTS\Backend\src\main\java\com\example\tts\service\AudioStorageService.java
+C:\My Projects\TTS\Backend\src\main\java\com\example\tts\service\TtsService.java
+C:\My Projects\TTS\Backend\src\main\java\com\example\tts\service\VoiceCatalogService.java
+C:\My Projects\TTS\Backend\src\main\java\com\example\tts\TtsApplication.java
