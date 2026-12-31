@@ -30,3 +30,19 @@ export async function generateSpeech({ text, language, voice }) {
       : `${API_BASE}${data.audioUrl}`,
   };
 }
+
+export async function extractDocumentText(file) {
+  const formData = new FormData();
+  formData.append('file', file);
+
+  const res = await fetch(`${API_BASE}/api/documents/extract`, {
+    method: 'POST',
+    body: formData,
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.message || `Document upload failed (${res.status})`);
+  }
+  return data;
+}

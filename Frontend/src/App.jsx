@@ -4,7 +4,12 @@ import LanguageSelector from './components/LanguageSelector';
 import VoiceSelector from './components/VoiceSelector';
 import AudioPlayer from './components/AudioPlayer';
 import ErrorMessage from './components/ErrorMessage';
-import { fetchHealth, fetchVoices, generateSpeech } from './services/api';
+import {
+  extractDocumentText,
+  fetchHealth,
+  fetchVoices,
+  generateSpeech,
+} from './services/api';
 
 const MAX_LENGTH = 5000;
 const INITIAL_TEXT = 'Hello, This is Text to speech Generator and developed by Nitishkumar.';
@@ -106,6 +111,8 @@ export default function App() {
     detectBrowserLang(INITIAL_TEXT, 'auto')
   );
   const [loading, setLoading] = useState(false);
+  const [uploadingFile, setUploadingFile] = useState(false);
+  const [uploadedFileName, setUploadedFileName] = useState('');
   const [error, setError] = useState('');
   const [fallbackNotice, setFallbackNotice] = useState('');
   const [browserSpeech, setBrowserSpeech] = useState(null);
@@ -369,6 +376,40 @@ export default function App() {
     setDetectedLanguage(langCode === 'auto' ? detectBrowserLang(text, 'auto') : langCode);
   };
 
+  const handleTextChange = (nextText) => {
+    setText(nextText);
+    if (!nextText.trim()) {
+      setUploadedFileName('');
+    }
+    if (selectedLanguage === 'auto') {
+      setDetectedLanguage(detectBrowserLang(nextText, 'auto'));
+    }
+  };
+
+  const handleFileUpload = async (file) => {
+    setError('');
+    setFallbackNotice('');
+    setUploadingFile(true);
+    try {
+      const result = await extractDocumentText(file);
+      const extractedText = result.text || '';
+      setText(extractedText);
+      setUploadedFileName(result.filename || file.name);
+      if (selectedLanguage === 'auto') {
+        setDetectedLanguage(detectBrowserLang(extractedText, 'auto'));
+      }
+      if (result.truncated) {
+        setFallbackNotice(
+          `Extracted text was trimmed to ${MAX_LENGTH} characters from ${result.filename || file.name}.`
+        );
+      }
+    } catch (err) {
+      setError(err?.message || 'Failed to extract text from document.');
+    } finally {
+      setUploadingFile(false);
+    }
+  };
+
   const handleGenerate = async () => {
     const trimmed = text.trim();
     setError('');
@@ -496,7 +537,14 @@ export default function App() {
           )}
         </header>
 
-        <TextInput text={text} setText={setText} maxLength={MAX_LENGTH} />
+        <TextInput
+          text={text}
+          setText={handleTextChange}
+          maxLength={MAX_LENGTH}
+          onFileUpload={handleFileUpload}
+          uploadingFile={uploadingFile}
+          uploadedFileName={uploadedFileName}
+        />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <LanguageSelector
@@ -539,7 +587,7 @@ export default function App() {
         <button
           type="button"
           onClick={handleGenerate}
-          disabled={loading || !selectedVoice}
+          disabled={loading || uploadingFile || !selectedVoice}
           className="w-full rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-700 disabled:cursor-not-allowed py-3 px-4 font-semibold text-white transition-colors"
         >
           {loading ? 'Generating Speech...' : 'Generate Speech'}
